@@ -1854,7 +1854,6 @@ variation in reporting quality.</p>
 </div>
 
 
-<div style="page-break-after: always;"></div>
 <div id="introduction" class="section level1" number="1">
 <h1><span class="header-section-number">1</span> Introduction</h1>
 <p>Financial statement restatements are one of the clear signs that a
@@ -2302,12 +2301,14 @@ with fewer than 15 firms.</p>
 <div id="why-we-restrict-the-main-sample-to-fiscal-years-2006-to-2018" class="section level2" number="3.3">
 <h2><span class="header-section-number">3.3</span> Why we restrict the
 main sample to fiscal years 2006 to 2018</h2>
-<p>The main sample has 12,179 firm-years for 1,596 firms. Most
-observations are lost at the ISS merge because ISS covers mainly large
-listed firms, so our results apply to that group. Regression samples are
-slightly smaller because the fixed-effects logit drops observations
-whose fixed-effect group has no variation in the outcome, and DA cannot
-be estimated in industry-years with fewer than 15 firms.</p>
+<p>ISS coding changes in three ways (see figure). The legacy table (to
+2006) shows smaller committees (about 2.7 members against 3.8
+afterwards); from fiscal year 2019, average committee size drops from
+about 3.9 to 3.0 and average tenure from 7.0 to 4.3 years; and the
+independence code changes from “I” to “I-NED” (appendix). These jumps
+are too abrupt to be real and could drive our results mechanically, so
+the main sample uses fiscal years 2006 to 2018 and we report all years
+as a robustness check.</p>
 <pre class="r"><code>ac_trend &lt;- reg_all %&gt;% group_by(fyear) %&gt;%
   summarise(`Committee size (members)` = mean(ac_size), `Average tenure (years)` = mean(ac_tenure),
             `Share of busy members` = mean(ac_busy), `Share of female members` = mean(ac_female), .groups = &quot;drop&quot;) %&gt;%
@@ -4889,7 +4890,6 @@ visible in public data offer very little help in distinguishing good
 reporters from bad ones in the case of large companies. Future research
 should examine changes in accounting expertise, member efforts, and
 committee membership within firms.</p>
-<div style="page-break-after: always;"></div>
 </div>
 </div>
 <div id="how-we-used-r" class="section level1" number="8">
@@ -4953,7 +4953,6 @@ which is why we now treat the year over year attrition table and
 descriptive statistics as essential checks. When we spotted flaws in the
 ISS coding, we did not brush them aside. Instead, we narrowed the sample
 window and included the full year results as a robustness check.</p>
-<div style="page-break-after: always;"></div>
 </div>
 <div id="references" class="section level1 unnumbered">
 <h1 class="unnumbered">References</h1>
@@ -5030,7 +5029,6 @@ Wharton Research Data Services. n.d. <em>Wharton Research Data Services
 (WRDS)</em>. University of Pennsylvania. <a href="https://wrds-www.wharton.upenn.edu">https://wrds-www.wharton.upenn.edu</a>.
 </div>
 </div>
-<div style="page-break-after: always;"></div>
 </div>
 <div id="appendix" class="section level1 unnumbered">
 <h1 class="unnumbered">Appendix</h1>

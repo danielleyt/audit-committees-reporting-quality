@@ -30,12 +30,6 @@ subtitle: ACCT3112 Final Group Project
 fontsize: 11pt
 geometry: margin=0.9in
 bibliography: refs.bib
-header-includes:
-- \usepackage[section]{placeins}
-- \usepackage{float}
-- \def\and{\\}
-- \usepackage{tocloft}
-- \setlength{\cftbeforesecskip}{0.2em}
 link-citations: true
 params:
   refresh: false
@@ -155,7 +149,6 @@ if (have_data) {
 knitr::opts_chunk$set(eval = have_data)   
 ```
 
-\newpage
 # Introduction
 
 Financial statement restatements are one of the clear signs that a firm’s financial reporting has failed, and investors react sharply to them [@palmrose2004; @hennes2008]. Since the Sarbanes-Oxley Act (SOX) of 2002 [@sox2002], the audit committee has become the component of the board responsible for overseeing financial reporting, internal controls, and external auditors. Furthermore, under SOX and listing regulations, it is a requirement that this committee be entirely independent. Once those formal requirements are met, do the remaining differences among committees—such as tenure, external commitments, and composition—still matter for the quality of reporting?
@@ -412,7 +405,7 @@ The main sample has 12,179 firm-years for 1,596 firms. Most observations are los
 
 ## Why we restrict the main sample to fiscal years 2006 to 2018
 
-The main sample has 12,179 firm-years for 1,596 firms. Most observations are lost at the ISS merge because ISS covers mainly large listed firms, so our results apply to that group. Regression samples are slightly smaller because the fixed-effects logit drops observations whose fixed-effect group has no variation in the outcome, and DA cannot be estimated in industry-years with fewer than 15 firms.
+ISS coding changes in three ways (see figure). The legacy table (to 2006) shows smaller committees (about 2.7 members against 3.8 afterwards); from fiscal year 2019, average committee size drops from about 3.9 to 3.0 and average tenure from 7.0 to 4.3 years; and the independence code changes from "I" to "I-NED" (appendix). These jumps are too abrupt to be real and could drive our results mechanically, so the main sample uses fiscal years 2006 to 2018 and we report all years as a robustness check.
 
 ```{r ac-trend, fig.height=4.2, fig.cap="Audit committee characteristics by fiscal year, full ISS-matched sample. Shaded area marks the main sample window. The breaks at FY2005/06 and FY2018/19 reflect changes in ISS coding."}
 ac_trend <- reg_all %>% group_by(fyear) %>%
@@ -907,7 +900,6 @@ Future work could increase financial expertise and meeting frequency, including 
 
 This paper asked whether the characteristics of audit committees are related to financial reporting quality in large US firms after the Sarbanes-Oxley Act. Using 12,179 firm-years from fiscal years 2006 to 2018, we find that committee independence, the share of busy members and the share of women do not significantly predict restatements, internal control weaknesses or discretionary accruals. The longer average tenure of committees is the only exception: it is associated with significantly smaller absolute discretionary accruals. The restatement announcement triggers a markedly negative market reaction (3-day average of -1.33% CAR), which is somewhat negative for committees with many busy members, although not very pronounced. The key lesson is that once formal independence requirements are met, the committee-related characteristics visible in public data offer very little help in distinguishing good reporters from bad ones in the case of large companies. Future research should examine changes in accounting expertise, member efforts, and committee membership within firms.
 
-\newpage
 # How we used R
 
 We did the whole analysis in R, from the data download to the final tables and figures (workflow below).
@@ -938,14 +930,10 @@ ggplot(wf) +
 
 **What we learned.** Real world data rarely behaves the way we expect. When we first tried to merge the ISS and Compustat datasets, we ended up with zero rows because of a mismatch between 6 digit and 9 digit CUSIPs. On top of that, our independent variable stopped working from 2018 onwards since ISS changed its coding system. We caught both problems by printing counts and summaries at every step, which is why we now treat the year over year attrition table and descriptive statistics as essential checks. When we spotted flaws in the ISS coding, we did not brush them aside. Instead, we narrowed the sample window and included the full year results as a robustness check.
 
-\newpage
-
 # References {-}
 
 ::: {#refs}
 :::
-
-\newpage
 
 # Appendix {-}
 
