@@ -40,7 +40,7 @@ Everything is done in R (`tidyverse`, `fixest`, `ggplot2`, `modelsummary`, R Mar
 | File | What it is |
 |---|---|
 | `index.html` | The knitted report (shown on the live page) |
-| `ACCT3112_Project_Final.Rmd` | R Markdown source: code and text (rename to match your file) |
+| `ACCT3112_Project_Web.Rmd` | R Markdown source: code and text (rename to match your file) |
 | `refs.bib` | References |
 
 ## Reproducing the analysis
